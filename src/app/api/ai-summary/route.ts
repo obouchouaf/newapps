@@ -2,10 +2,9 @@ import { NextRequest, NextResponse } from 'next/server'
 import OpenAI from 'openai'
 import { formatCurrency, formatNumber } from '@/lib/utils'
 
-const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY })
-
 export async function POST(req: NextRequest) {
   try {
+    const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY })
     const { summary } = await req.json()
 
     const prompt = `You are a YouTube channel growth analyst. Analyze this channel's performance data and write a concise, insightful executive summary (3-4 paragraphs). Focus on key trends, revenue performance, audience growth, and actionable recommendations. Be specific with numbers.
